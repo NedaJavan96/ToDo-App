@@ -2,7 +2,7 @@ package com.ourpath.learn.data.model
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ourpath.learn.data.util.Constants
+import com.ourpath.learn.util.Constants
 
 @Entity(tableName = Constants.DATABASE_TABLE)
 data class ToDoTask(

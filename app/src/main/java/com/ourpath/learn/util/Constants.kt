@@ -1,4 +1,4 @@
-package com.ourpath.learn.data.util
+package com.ourpath.learn.util
 
 object Constants {
 
