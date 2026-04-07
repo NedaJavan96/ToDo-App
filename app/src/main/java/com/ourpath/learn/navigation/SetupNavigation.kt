@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
+import com.ourpath.learn.util.Constants
 
 @Composable
 fun SetupNavigation(navHostController: NavHostController) {
@@ -14,7 +15,7 @@ fun SetupNavigation(navHostController: NavHostController) {
 
     NavHost(
         navHostController,
-        "list/{action}"
+        Constants.LIST_SCREEN
     ) {
         listComposable(navigateToTaskscreen = screens.task)
         taskComposable(navigateToListscreen = screens.list)

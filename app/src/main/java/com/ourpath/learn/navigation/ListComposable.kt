@@ -16,6 +16,7 @@ fun NavGraphBuilder.listComposable(
         arguments = listOf(
             navArgument(Constants.LIST_ARGUMENT_KEY) {
                 type = NavType.StringType
+                defaultValue = Action.NO_ACTION.name
             }
         ) ,
         // Define the content lambda for this route
