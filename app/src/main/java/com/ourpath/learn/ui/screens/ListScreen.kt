@@ -17,11 +17,12 @@ fun ListScreen(
     navigateToTaskscreen: (Int) -> Unit,
 ) {
     Scaffold(
-        content = {paddingValues -> Texting(paddingValues) },
+        topBar = { ListAppBar()   },
+        content = { paddingValues -> Texting(paddingValues) },
         floatingActionButton = {
-        ListFab (navigateToTaskscreen)
-    },
-        )
+            ListFab(navigateToTaskscreen)
+        },
+    )
 }
 
 @Composable
