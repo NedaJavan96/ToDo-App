@@ -1,4 +1,7 @@
 <resources>
     <string name="app_name">Learn</string>
 <string name="add_button">Add Button</string>
+<string name="search_tasks">search tasks</string>
+<string name="sort_tasks">sort tasks</string>
+<string name="delete_all_action">delete all</string>
 </resources>

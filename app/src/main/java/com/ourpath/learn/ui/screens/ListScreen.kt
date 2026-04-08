@@ -14,7 +14,7 @@ import com.ourpath.learn.R
 
 @Composable
 fun ListScreen(
-    navigateToTaskscreen: (Int) -> Unit,
+    navigateToTaskscreen: (taskId:Int) -> Unit,
 ) {
     Scaffold(
         topBar = { ListAppBar()   },
@@ -32,7 +32,7 @@ fun Texting(padding: PaddingValues) {
 
 @Composable
 fun ListFab(
-    navigateToTaskscreen: (Int) -> Unit,
+    navigateToTaskscreen: (taskId:Int) -> Unit,
 ) {
     FloatingActionButton(onClick = {
         navigateToTaskscreen(-1)
