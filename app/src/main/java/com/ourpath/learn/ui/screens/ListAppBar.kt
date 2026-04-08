@@ -1,7 +1,13 @@
 package com.ourpath.learn.ui.screens
 
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.DropdownMenu
@@ -10,18 +16,27 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldColors
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarColors
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.DefaultAlpha
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ourpath.learn.R
@@ -31,7 +46,8 @@ import com.ourpath.learn.ui.theme.Typography
 
 @Composable
 fun ListAppBar() {
-    DefaultAppBar(onSearchClicked = {}, onSortClicked = {}, onDeleteClicked = {})
+//    DefaultAppBar(onSearchClicked = {}, onSortClicked = {}, onDeleteClicked = {})
+    SearchAppBar(onClosedClicked = {}, onSearchClicked = {}, text = "", onTextChanged = {})
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -144,7 +160,73 @@ fun DeleteAction(onDeleteClicked: () -> Unit) {
 }
 
 @Composable
+fun SearchAppBar(
+    text: String,
+    onTextChanged: (String) -> Unit,
+    onClosedClicked: () -> Unit,
+    onSearchClicked: (String) -> Unit,
+) {
+    Surface(modifier = Modifier
+        .fillMaxWidth()
+        .statusBarsPadding()
+        .height(56.dp),
+        shadowElevation = 4.dp,
+        color = MaterialTheme.colorScheme.primary) {
+        TextField(value = text,
+            colors = TextFieldDefaults.colors(
+                focusedContainerColor = Color.Transparent,
+                unfocusedContainerColor = Color.Transparent,
+                disabledContainerColor = Color.Transparent,
+                cursorColor = Color.White,
+                unfocusedIndicatorColor =  Color.Transparent,
+                focusedIndicatorColor =  Color.Transparent,
+                disabledIndicatorColor = Color.Transparent,
+            ),
+            modifier = Modifier.fillMaxWidth(),
+            onValueChange = { onTextChanged(it) },
+            placeholder = {
+                Text(modifier = Modifier.alpha(0.3f), text = "search", color = Color.White)
+            },
+            textStyle = TextStyle(color = Color.White, fontSize = MaterialTheme.typography.titleSmall.fontSize),
+            singleLine = true,
+            leadingIcon = {
+                IconButton(modifier = Modifier.alpha(0.3f), onClick = {}) {
+                    Icon(
+                        imageVector = Icons.Filled.Search,
+                        contentDescription = "Search Icon",
+                        tint = Color.White
+                    )
+                }
+            },
+            trailingIcon = {
+                IconButton(onClick = { onClosedClicked }) {
+                    Icon(
+                        imageVector = Icons.Filled.Close,
+                        contentDescription = "close icon",
+                        tint = Color.White
+                    )
+                }
+            },
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            keyboardActions = KeyboardActions(onSearch = {
+                onSearchClicked(text)
+            }),
+        )
+    }
+}
+
+@Composable
 @Preview
 private fun PreviewDefaultAppBarPreview() {
     DefaultAppBar(onSearchClicked = {}, onSortClicked = {}, onDeleteClicked = {})
+}
+
+
+@Composable
+@Preview
+private fun PreviewSearchAppBarPreview() {
+    SearchAppBar(text = "",
+        onSearchClicked = {},
+        onTextChanged = {},
+        onClosedClicked = {})
 }
