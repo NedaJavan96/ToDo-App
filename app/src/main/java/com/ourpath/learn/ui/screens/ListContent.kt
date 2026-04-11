@@ -30,7 +30,22 @@ fun ListContent(
     navigateToTaskScreen: (taskId: Int) -> Unit,
     paddingValues: PaddingValues,
 ) {
-    LazyColumn(contentPadding = paddingValues) {
+    Surface(Modifier.padding(paddingValues)) {
+        if (tasks.isEmpty()) {
+            EmptyContent()
+        } else {
+            DisplayTasks(tasks, navigateToTaskScreen)
+        }
+    }
+
+}
+
+@Composable
+fun DisplayTasks(
+    tasks: List<ToDoTask>,
+    navigateToTaskScreen: (taskId: Int) -> Unit,
+) {
+    LazyColumn() {
         items(items = tasks, key = { task -> task.id }) { task ->
             TaskItem(todoTask = task, navigateToTaskScreen)
         }
