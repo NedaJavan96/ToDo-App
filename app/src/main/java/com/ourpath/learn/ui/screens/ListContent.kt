@@ -1,20 +1,21 @@
 package com.ourpath.learn.ui.screens
 
-import android.R
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -24,7 +25,16 @@ import com.ourpath.learn.data.model.Priority
 import com.ourpath.learn.data.model.ToDoTask
 
 @Composable
-fun ListContent() {
+fun ListContent(
+    tasks: List<ToDoTask>,
+    navigateToTaskScreen: (taskId: Int) -> Unit,
+    paddingValues: PaddingValues,
+) {
+    LazyColumn(contentPadding = paddingValues) {
+        items(items = tasks, key = { task -> task.id }) { task ->
+            TaskItem(todoTask = task, navigateToTaskScreen)
+        }
+    }
 }
 
 @Composable
@@ -50,7 +60,9 @@ fun TaskItem(
                     style = MaterialTheme.typography.headlineLarge,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1)
-                Box(modifier = Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.TopEnd) {
+                Box(modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f), contentAlignment = Alignment.TopEnd) {
                     androidx.compose.foundation.Canvas(modifier = Modifier
                         .width(10.dp)
                         .height(10.dp)) {
@@ -60,7 +72,7 @@ fun TaskItem(
             }
             Text(modifier = Modifier.fillMaxWidth(),
                 text = todoTask.description,
-                color = MaterialTheme.colorScheme.primary,
+                color = MaterialTheme.colorScheme.onBackground,
                 style = MaterialTheme.typography.titleSmall,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis)
