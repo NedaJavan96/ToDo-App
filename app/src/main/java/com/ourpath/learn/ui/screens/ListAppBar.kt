@@ -77,7 +77,7 @@ fun DefaultAppBar(
     onDeleteClicked: () -> Unit,
 ) {
     TopAppBar(title = {
-        Text(text = "tasks")
+        Text(text = stringResource(R.string.tasks))
     },
         colors = TopAppBarColors(
             containerColor = MaterialTheme.colorScheme.primary,
@@ -171,7 +171,7 @@ fun DeleteAction(onDeleteClicked: () -> Unit) {
                 },
                 onClick = {
                     expanded = false
-                    onDeleteClicked
+                    onDeleteClicked()
                 }
             )
         }
@@ -206,7 +206,7 @@ fun SearchAppBar(
             modifier = Modifier.fillMaxWidth(),
             onValueChange = { onTextChanged(it) },
             placeholder = {
-                Text(modifier = Modifier.alpha(0.3f), text = "search", color = Color.White)
+                Text(modifier = Modifier.alpha(0.3f), text = stringResource(R.string.search), color = Color.White)
             },
             textStyle = TextStyle(color = Color.White, fontSize = MaterialTheme.typography.titleSmall.fontSize),
             singleLine = true,
@@ -214,7 +214,7 @@ fun SearchAppBar(
                 IconButton(modifier = Modifier.alpha(0.3f), onClick = {}) {
                     Icon(
                         imageVector = Icons.Filled.Search,
-                        contentDescription = "Search Icon",
+                        contentDescription = stringResource(R.string.search_icon),
                         tint = Color.White
                     )
                 }
@@ -239,7 +239,7 @@ fun SearchAppBar(
                 }) {
                     Icon(
                         imageVector = Icons.Filled.Close,
-                        contentDescription = "close icon",
+                        contentDescription = stringResource(R.string.close_icon),
                         tint = Color.White
                     )
                 }

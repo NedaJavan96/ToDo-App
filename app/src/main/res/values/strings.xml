@@ -4,4 +4,8 @@
 <string name="search_tasks">search tasks</string>
 <string name="sort_tasks">sort tasks</string>
 <string name="delete_all_action">delete all</string>
+    <string name="tasks">tasks</string>
+    <string name="search">search</string>
+    <string name="search_icon">Search Icon</string>
+    <string name="close_icon">close icon</string>
 </resources>
