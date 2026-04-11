@@ -11,13 +11,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.ourpath.learn.R
+import com.ourpath.learn.ui.viewmodels.SharedViewmodel
 
 @Composable
 fun ListScreen(
-    navigateToTaskscreen: (taskId:Int) -> Unit,
+    navigateToTaskscreen: (taskId: Int) -> Unit,
+    sharedViewmodel: SharedViewmodel,
 ) {
     Scaffold(
-        topBar = { ListAppBar()   },
+        topBar = {
+            ListAppBar(sharedViewmodel, sharedViewmodel.searchAppbarState.value, sharedViewmodel.searchTextState.value)
+        },
         content = { paddingValues -> Texting(paddingValues) },
         floatingActionButton = {
             ListFab(navigateToTaskscreen)
@@ -32,7 +36,7 @@ fun Texting(padding: PaddingValues) {
 
 @Composable
 fun ListFab(
-    navigateToTaskscreen: (taskId:Int) -> Unit,
+    navigateToTaskscreen: (taskId: Int) -> Unit,
 ) {
     FloatingActionButton(onClick = {
         navigateToTaskscreen(-1)
@@ -43,8 +47,8 @@ fun ListFab(
     }
 }
 
-@Composable
-@Preview
-private fun ListScreenPreview() {
-    ListScreen(navigateToTaskscreen = {})
-}
+//@Composable
+//@Preview
+//private fun ListScreenPreview() {
+//    ListScreen(navigateToTaskscreen = {}, )
+//}

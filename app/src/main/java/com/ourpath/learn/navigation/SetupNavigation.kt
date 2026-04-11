@@ -4,10 +4,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
+import com.ourpath.learn.ui.viewmodels.SharedViewmodel
 import com.ourpath.learn.util.Constants
 
 @Composable
-fun SetupNavigation(navHostController: NavHostController) {
+fun SetupNavigation(navHostController: NavHostController, sharedViewmodel: SharedViewmodel) {
 
     val screens = remember(navHostController) {
         Screens(navHostController)
@@ -17,7 +18,7 @@ fun SetupNavigation(navHostController: NavHostController) {
         navHostController,
         Constants.LIST_SCREEN
     ) {
-        listComposable(navigateToTaskscreen = screens.task)
+        listComposable(navigateToTaskscreen = screens.task, sharedViewmodel)
         taskComposable(navigateToListscreen = screens.list)
 
     }

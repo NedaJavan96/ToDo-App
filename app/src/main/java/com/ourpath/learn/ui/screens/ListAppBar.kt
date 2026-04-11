@@ -43,11 +43,30 @@ import com.ourpath.learn.R
 import com.ourpath.learn.components.PriorityItem
 import com.ourpath.learn.data.model.Priority
 import com.ourpath.learn.ui.theme.Typography
+import com.ourpath.learn.ui.viewmodels.SharedViewmodel
+import com.ourpath.learn.util.SearchAppbarState
+import com.ourpath.learn.util.TrailingIconState
 
 @Composable
-fun ListAppBar() {
-//    DefaultAppBar(onSearchClicked = {}, onSortClicked = {}, onDeleteClicked = {})
-    SearchAppBar(onClosedClicked = {}, onSearchClicked = {}, text = "", onTextChanged = {})
+fun ListAppBar(
+    sharedViewmodel: SharedViewmodel,
+    searchAppbarState: SearchAppbarState,
+    searchTextState: String,
+) {
+    when (searchAppbarState) {
+        SearchAppbarState.CLOSED -> {
+            DefaultAppBar(onSearchClicked = { sharedViewmodel.searchAppbarState.value = SearchAppbarState.OPENED },
+                onSortClicked = {}, onDeleteClicked = {})
+        }
+
+        else -> {
+            SearchAppBar(onClosedClicked = {
+                sharedViewmodel.searchAppbarState.value = SearchAppbarState.CLOSED
+                sharedViewmodel.searchTextState.value = ""
+            }, onSearchClicked = {}, text = searchTextState,
+                onTextChanged = { sharedViewmodel.searchTextState.value = it })
+        }
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -166,20 +185,22 @@ fun SearchAppBar(
     onClosedClicked: () -> Unit,
     onSearchClicked: (String) -> Unit,
 ) {
+    var trailingIconState by remember { mutableStateOf(TrailingIconState.READY_TO_DELETE) }
     Surface(modifier = Modifier
         .fillMaxWidth()
         .statusBarsPadding()
         .height(56.dp),
         shadowElevation = 4.dp,
         color = MaterialTheme.colorScheme.primary) {
-        TextField(value = text,
+        TextField(
+            value = text,
             colors = TextFieldDefaults.colors(
                 focusedContainerColor = Color.Transparent,
                 unfocusedContainerColor = Color.Transparent,
                 disabledContainerColor = Color.Transparent,
                 cursorColor = Color.White,
-                unfocusedIndicatorColor =  Color.Transparent,
-                focusedIndicatorColor =  Color.Transparent,
+                unfocusedIndicatorColor = Color.Transparent,
+                focusedIndicatorColor = Color.Transparent,
                 disabledIndicatorColor = Color.Transparent,
             ),
             modifier = Modifier.fillMaxWidth(),
@@ -199,7 +220,23 @@ fun SearchAppBar(
                 }
             },
             trailingIcon = {
-                IconButton(onClick = { onClosedClicked }) {
+                IconButton(onClick = {
+                    when (trailingIconState) {
+                        TrailingIconState.READY_TO_DELETE -> {
+                            onTextChanged("")
+                            trailingIconState = TrailingIconState.READY_TO_CLOSE
+                        }
+
+                        else -> {
+                            if (text.isNotEmpty()) {
+                                onTextChanged("")
+                            } else {
+                                onClosedClicked()
+                                trailingIconState = TrailingIconState.READY_TO_DELETE
+                            }
+                        }
+                    }
+                }) {
                     Icon(
                         imageVector = Icons.Filled.Close,
                         contentDescription = "close icon",
