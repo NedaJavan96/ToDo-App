@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ourpath.learn.data.model.ToDoTask
 import com.ourpath.learn.data.repository.TodoRepository
+import com.ourpath.learn.util.RequestState
 import com.ourpath.learn.util.SearchAppbarState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,15 +21,20 @@ class SharedViewmodel @Inject constructor(private val todoRepository: TodoReposi
 
     val searchTextState: MutableState<String> = mutableStateOf("")
     private val _allTasks =
-        MutableStateFlow<List<ToDoTask>>(emptyList())
+        MutableStateFlow<RequestState<List<ToDoTask>>>(RequestState.Idle)
 
-    val allTasks: StateFlow<List<ToDoTask>> = _allTasks
+    val allTasks: StateFlow<RequestState<List<ToDoTask>>> = _allTasks
 
     fun getAllTasks() {
-        viewModelScope.launch {
-            todoRepository.getAllTasks.collect {
-                _allTasks.value = it
+        _allTasks.value = RequestState.Loading
+        try {
+            viewModelScope.launch {
+                todoRepository.getAllTasks.collect {
+                    _allTasks.value = RequestState.Success(it)
+                }
             }
+        } catch (e: Exception) {
+            _allTasks.value = RequestState.Error(e)
         }
     }
 

@@ -23,21 +23,23 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ourpath.learn.data.model.Priority
 import com.ourpath.learn.data.model.ToDoTask
+import com.ourpath.learn.util.RequestState
 
 @Composable
 fun ListContent(
-    tasks: List<ToDoTask>,
+    tasks: RequestState<List<ToDoTask>>,
     navigateToTaskScreen: (taskId: Int) -> Unit,
     paddingValues: PaddingValues,
 ) {
-    Surface(Modifier.padding(paddingValues)) {
-        if (tasks.isEmpty()) {
-            EmptyContent()
-        } else {
-            DisplayTasks(tasks, navigateToTaskScreen)
+    if(tasks is RequestState.Success){
+        Surface(Modifier.padding(paddingValues)) {
+            if (tasks.data.isEmpty()) {
+                EmptyContent()
+            } else {
+                DisplayTasks(tasks.data, navigateToTaskScreen)
+            }
         }
     }
-
 }
 
 @Composable

@@ -1,6 +1,5 @@
 package com.ourpath.learn.ui.screens
 
-import android.util.Log
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.FloatingActionButton
@@ -26,7 +25,6 @@ fun ListScreen(
 
     val allTasks by sharedViewmodel.allTasks.collectAsState()
 
-    allTasks.forEach { it -> Log.d("Neda", it.title) }
     Scaffold(
         topBar = {
             ListAppBar(sharedViewmodel, sharedViewmodel.searchAppbarState.value, sharedViewmodel.searchTextState.value)
