@@ -1,15 +1,18 @@
 package com.ourpath.learn.navigation
 
-import android.util.Log
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavType
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.ourpath.learn.ui.screens.TaskScreen
+import com.ourpath.learn.ui.viewmodels.SharedViewmodel
 import com.ourpath.learn.util.Constants
 
 
 fun NavGraphBuilder.taskComposable(
+    sharedViewmodel: SharedViewmodel,
     navigateToListScreen: (Action) -> Unit,
 ) {
     composable(
@@ -19,7 +22,9 @@ fun NavGraphBuilder.taskComposable(
         }),
         content = { backStackEntry ->
             val taskId = backStackEntry.arguments!!.getInt(Constants.TASK_ARGUMENT_KEY)
-            TaskScreen(navigateToListScreen)
+            sharedViewmodel.getSelectedTask(taskId)
+            val selectedTask by sharedViewmodel.selectedTask.collectAsState()
+            TaskScreen(selectedTask, navigateToListScreen)
         }
     )
 }

@@ -6,11 +6,13 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import com.ourpath.learn.data.model.ToDoTask
 import com.ourpath.learn.navigation.Action
 
 @Composable
-fun TaskScreen(navigateToListScreen: (Action) -> Unit) {
-    Scaffold(topBar = { TaskAppbar(navigateToListScreen) }, content = { paddingValues -> Content(paddingValues) })
+fun TaskScreen(selectedTask: ToDoTask?, navigateToListScreen: (Action) -> Unit) {
+    Scaffold(topBar = { TaskAppbar(selectedTask, navigateToListScreen) },
+        content = { paddingValues -> Content(paddingValues) })
 }
 
 @Composable

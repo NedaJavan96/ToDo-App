@@ -17,7 +17,7 @@ interface ToDoDao {
     fun getAllTasks(): Flow<List<ToDoTask>>
 
     @Query("select * from `todo-table` where id =:taskId")
-    fun getSelectedTask(taskId: String): Flow<ToDoTask>
+    fun getSelectedTask(taskId: Int): Flow<ToDoTask>
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun addTask(toDoTask: ToDoTask)

@@ -21,8 +21,12 @@ import com.ourpath.learn.data.model.ToDoTask
 import com.ourpath.learn.navigation.Action
 
 @Composable
-fun TaskAppbar(navigateToListScreen: (Action) -> Unit) {
-    NewTaskbar(navigateToListScreen)
+fun TaskAppbar(selectedTask: ToDoTask?, navigateToListScreen: (Action) -> Unit) {
+    if (selectedTask == null) {
+        NewTaskbar(navigateToListScreen)
+    } else {
+        ExistingTaskbar(selectedTask, navigateToListScreen)
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
