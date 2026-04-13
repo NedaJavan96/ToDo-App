@@ -39,7 +39,8 @@ fun TaskContent(
             onValueChange = { onTitleChange(it) },
             label = { Text(text = stringResource(R.string.title)) },
             textStyle = MaterialTheme.typography.bodySmall,
-            singleLine = true)
+            singleLine = true,
+            )
 
         VerticalDivider(modifier = Modifier.height(8.dp), color = MaterialTheme.colorScheme.background)
         PriorityDropDown(priority = priority, onPriorityClicked = onPriorityChange)

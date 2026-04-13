@@ -1,5 +1,6 @@
 package com.ourpath.learn.ui.viewmodels
 
+import android.util.Log.i
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -67,6 +68,12 @@ class SharedViewmodel @Inject constructor(private val todoRepository: TodoReposi
             title.value = ""
             description.value = ""
             priority.value = Priority.LOW
+        }
+    }
+
+    fun updateTitle(newTitle: String) {
+        if (newTitle.length < 20) {
+            title.value = newTitle
         }
     }
 }

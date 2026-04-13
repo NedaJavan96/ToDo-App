@@ -16,7 +16,7 @@ fun TaskScreen(selectedTask: ToDoTask?, sharedViewmodel: SharedViewmodel, naviga
     Scaffold(topBar = { TaskAppbar(selectedTask, navigateToListScreen) },
         content = { paddingValues ->
             TaskContent(paddingValues, title,
-                { sharedViewmodel.title.value = it },
+                { sharedViewmodel.updateTitle(it) },
                 description,
                 { sharedViewmodel.description.value = it },
                 priority,
