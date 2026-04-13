@@ -1,5 +1,6 @@
 package com.ourpath.learn.navigation
 
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.navigation.NavGraphBuilder
@@ -24,7 +25,8 @@ fun NavGraphBuilder.taskComposable(
             val taskId = backStackEntry.arguments!!.getInt(Constants.TASK_ARGUMENT_KEY)
             sharedViewmodel.getSelectedTask(taskId)
             val selectedTask by sharedViewmodel.selectedTask.collectAsState()
-            TaskScreen(selectedTask, navigateToListScreen)
+            sharedViewmodel.updateTaskFields(selectedTask)
+            TaskScreen(selectedTask, sharedViewmodel, navigateToListScreen)
         }
     )
 }

@@ -1,9 +1,11 @@
 package com.ourpath.learn.ui.viewmodels
 
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ourpath.learn.data.model.Priority
 import com.ourpath.learn.data.model.ToDoTask
 import com.ourpath.learn.data.repository.TodoRepository
 import com.ourpath.learn.util.RequestState
@@ -16,6 +18,11 @@ import javax.inject.Inject
 
 @HiltViewModel
 class SharedViewmodel @Inject constructor(private val todoRepository: TodoRepository) : ViewModel() {
+
+    val id: MutableState<Int> = mutableIntStateOf(0)
+    val title: MutableState<String> = mutableStateOf("")
+    val description: MutableState<String> = mutableStateOf("")
+    val priority: MutableState<Priority> = mutableStateOf(Priority.LOW)
 
     val searchAppbarState: MutableState<SearchAppbarState> = mutableStateOf(SearchAppbarState.CLOSED)
 
@@ -49,4 +56,17 @@ class SharedViewmodel @Inject constructor(private val todoRepository: TodoReposi
         }
     }
 
+    fun updateTaskFields(selectedTask: ToDoTask?) {
+        if (selectedTask != null) {
+            id.value = selectedTask.id
+            title.value = selectedTask.title
+            description.value = selectedTask.description
+            priority.value = selectedTask.priority
+        } else {
+            id.value = 0
+            title.value = ""
+            description.value = ""
+            priority.value = Priority.LOW
+        }
+    }
 }
