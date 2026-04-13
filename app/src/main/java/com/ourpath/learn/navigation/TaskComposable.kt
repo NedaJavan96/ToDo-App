@@ -25,7 +25,9 @@ fun NavGraphBuilder.taskComposable(
             val taskId = backStackEntry.arguments!!.getInt(Constants.TASK_ARGUMENT_KEY)
             sharedViewmodel.getSelectedTask(taskId)
             val selectedTask by sharedViewmodel.selectedTask.collectAsState()
-            sharedViewmodel.updateTaskFields(selectedTask)
+            LaunchedEffect(key1 = selectedTask) {
+                sharedViewmodel.updateTaskFields(selectedTask)
+            }
             TaskScreen(selectedTask, sharedViewmodel, navigateToListScreen)
         }
     )
