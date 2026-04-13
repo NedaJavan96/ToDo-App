@@ -16,7 +16,7 @@ import com.ourpath.learn.ui.viewmodels.SharedViewmodel
 
 @Composable
 fun ListScreen(
-    navigateToTaskscreen: (taskId: Int) -> Unit,
+    navigateToTaskScreen: (taskId: Int) -> Unit,
     sharedViewmodel: SharedViewmodel,
 ) {
     LaunchedEffect(key1 = true) {
@@ -24,14 +24,17 @@ fun ListScreen(
     }
 
     val allTasks by sharedViewmodel.allTasks.collectAsState()
+    val action by sharedViewmodel.action
+
+    sharedViewmodel.handleDatabaseActions(action)
 
     Scaffold(
         topBar = {
             ListAppBar(sharedViewmodel, sharedViewmodel.searchAppbarState.value, sharedViewmodel.searchTextState.value)
         },
-        content = { paddingValues -> ListContent(tasks = allTasks, navigateToTaskscreen, paddingValues) },
+        content = { paddingValues -> ListContent(tasks = allTasks, navigateToTaskScreen, paddingValues) },
         floatingActionButton = {
-            ListFab(navigateToTaskscreen)
+            ListFab(navigateToTaskScreen)
         },
     )
 }

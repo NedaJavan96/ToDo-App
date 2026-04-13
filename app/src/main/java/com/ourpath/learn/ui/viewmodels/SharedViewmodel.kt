@@ -9,9 +9,11 @@ import androidx.lifecycle.viewModelScope
 import com.ourpath.learn.data.model.Priority
 import com.ourpath.learn.data.model.ToDoTask
 import com.ourpath.learn.data.repository.TodoRepository
+import com.ourpath.learn.navigation.Action
 import com.ourpath.learn.util.RequestState
 import com.ourpath.learn.util.SearchAppbarState
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -24,6 +26,8 @@ class SharedViewmodel @Inject constructor(private val todoRepository: TodoReposi
     val title: MutableState<String> = mutableStateOf("")
     val description: MutableState<String> = mutableStateOf("")
     val priority: MutableState<Priority> = mutableStateOf(Priority.LOW)
+
+    val action: MutableState<Action> = mutableStateOf(Action.NO_ACTION)
 
     val searchAppbarState: MutableState<SearchAppbarState> = mutableStateOf(SearchAppbarState.CLOSED)
 
@@ -79,5 +83,37 @@ class SharedViewmodel @Inject constructor(private val todoRepository: TodoReposi
 
     fun validateFields(): Boolean {
         return title.value.isNotEmpty() && description.value.isNotEmpty()
+    }
+
+    fun addTask() {
+        viewModelScope.launch(Dispatchers.IO) {
+            val todoTask = ToDoTask(title = title.value, description = description.value, priority = priority.value)
+            todoRepository.addTask(todoTask)
+        }
+    }
+
+    fun handleDatabaseActions(action: Action) {
+        when (action) {
+            Action.ADD -> {
+                addTask()
+            }
+
+            Action.UPDATE -> {
+            }
+
+            Action.DELETE -> {
+            }
+
+            Action.DELETE_ALL -> {
+            }
+
+            Action.UNDO -> {
+            }
+
+            else -> {
+
+            }
+        }
+        this.action.value = Action.NO_ACTION
     }
 }
