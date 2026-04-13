@@ -2,18 +2,25 @@ package com.ourpath.learn.ui.screens
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.BottomSheetScaffoldState
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.rememberBottomSheetScaffoldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import com.ourpath.learn.R
+import com.ourpath.learn.navigation.Action
 import com.ourpath.learn.ui.viewmodels.SharedViewmodel
+import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ListScreen(
     navigateToTaskScreen: (taskId: Int) -> Unit,
@@ -26,8 +33,11 @@ fun ListScreen(
     val allTasks by sharedViewmodel.allTasks.collectAsState()
     val action by sharedViewmodel.action
 
-    sharedViewmodel.handleDatabaseActions(action)
-
+    //todo: need to fix snackbar
+    val scaffoldState = rememberBottomSheetScaffoldState()
+    DispalySnckbar(scaffoldState,
+        { sharedViewmodel.handleDatabaseActions(action = action) },
+        taskTile = sharedViewmodel.title.value, action)
     Scaffold(
         topBar = {
             ListAppBar(sharedViewmodel, sharedViewmodel.searchAppbarState.value, sharedViewmodel.searchTextState.value)
@@ -49,6 +59,28 @@ fun ListFab(
         Icon(imageVector = Icons.Filled.Add,
             contentDescription = stringResource(R.string.add_button),
             tint = Color.Red)
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun DispalySnckbar(
+    scaffoldState: BottomSheetScaffoldState,
+    handleDatabaseAction: () -> Unit,
+    taskTile: String,
+    action: Action,
+) {
+    handleDatabaseAction()
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(key1 = action) {
+        if (action != Action.NO_ACTION) {
+            scope.launch {
+                val snackbarResult = scaffoldState.snackbarHostState.showSnackbar(
+                    message = "${action.name}: $taskTile",
+                    actionLabel = "OK"
+                )
+            }
+        }
     }
 }
 
