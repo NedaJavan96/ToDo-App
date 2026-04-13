@@ -8,4 +8,6 @@
     <string name="search">search</string>
     <string name="search_icon">Search Icon</string>
     <string name="close_icon">close icon</string>
+    <string name="title">Title</string>
+    <string name="description">description</string>
 </resources>

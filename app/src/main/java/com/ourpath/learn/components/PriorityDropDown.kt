@@ -2,6 +2,7 @@ package com.ourpath.learn.components
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
@@ -35,13 +36,15 @@ fun PriorityDropDown(
     onPriorityClicked: (Priority) -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
-    val angle: Float by animateFloatAsState(targetValue = if(expanded) 180f else 0f)
+    val angle: Float by animateFloatAsState(targetValue = if (expanded) 180f else 0f)
     Row(modifier = Modifier
         .fillMaxWidth()
+        .background(MaterialTheme.colorScheme.background)
         .height(64.dp)
         .clickable { expanded = true }
         .border(width = 1.dp,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)),
+            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+            shape = MaterialTheme.shapes.extraSmall),
         verticalAlignment = Alignment.CenterVertically) {
         Canvas(modifier = Modifier
             .size(16.dp)
@@ -58,7 +61,7 @@ fun PriorityDropDown(
                 contentDescription = "drop down")
         }
 
-        DropdownMenu(modifier = Modifier.fillMaxWidth(), expanded = expanded,
+        DropdownMenu(modifier = Modifier.fillMaxWidth(fraction = 0.94f).background(MaterialTheme.colorScheme.background), expanded = expanded,
             onDismissRequest = { expanded = false }) {
             DropdownMenuItem(
                 text = { PriorityItem(Priority.LOW) },
