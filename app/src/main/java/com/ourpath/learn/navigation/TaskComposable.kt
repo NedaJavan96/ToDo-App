@@ -26,7 +26,9 @@ fun NavGraphBuilder.taskComposable(
             sharedViewmodel.getSelectedTask(taskId)
             val selectedTask by sharedViewmodel.selectedTask.collectAsState()
             LaunchedEffect(key1 = selectedTask) {
-                sharedViewmodel.updateTaskFields(selectedTask)
+                if (selectedTask != null || taskId == -1) {
+                    sharedViewmodel.updateTaskFields(selectedTask)
+                }
             }
             TaskScreen(selectedTask, sharedViewmodel, navigateToListScreen)
         }

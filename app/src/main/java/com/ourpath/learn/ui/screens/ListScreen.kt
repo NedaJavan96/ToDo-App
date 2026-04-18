@@ -8,6 +8,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -38,9 +39,11 @@ fun ListScreen(
 
     DispalySnackBar(snackBarHostState,
         { sharedViewmodel.handleDatabaseActions(action = action) },
-        taskTile = sharedViewmodel.title.value, action)
+        taskTile = sharedViewmodel.title.value, action, {
+            sharedViewmodel.action.value = it
+        })
     Scaffold(
-        snackbarHost = {SnackbarHost(hostState = snackBarHostState)},
+        snackbarHost = { SnackbarHost(hostState = snackBarHostState) },
         topBar = {
             ListAppBar(sharedViewmodel, sharedViewmodel.searchAppbarState.value, sharedViewmodel.searchTextState.value)
         },
@@ -71,6 +74,7 @@ fun DispalySnackBar(
     handleDatabaseAction: () -> Unit,
     taskTile: String,
     action: Action,
+    onUndoClicked: (Action) -> Unit,
 ) {
     handleDatabaseAction()
     val scope = rememberCoroutineScope()
@@ -79,9 +83,33 @@ fun DispalySnackBar(
             scope.launch {
                 val snackBarResult = snackBarHostState.showSnackbar(
                     message = "${action.name}: $taskTile",
-                    actionLabel = "OK"
+                    actionLabel = setActionLabel(action)
+                )
+                undoDeletedTask(
+                    action,
+                    snackBarResult,
+                    onUndoClicked
                 )
             }
         }
+    }
+}
+
+private fun setActionLabel(action: Action): String {
+    return if (action.name == "DELETE") {
+        "UNDO"
+    } else {
+        "OK"
+    }
+}
+
+private fun undoDeletedTask(
+    action: Action,
+    snackbarResult: SnackbarResult,
+    onUndoClicked: (Action) -> Unit,
+) {
+    if (snackbarResult == SnackbarResult.ActionPerformed
+        && action == Action.DELETE) {
+        onUndoClicked(Action.UNDO)
     }
 }
