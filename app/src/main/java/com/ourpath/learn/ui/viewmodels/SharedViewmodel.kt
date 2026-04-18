@@ -100,6 +100,14 @@ class SharedViewmodel @Inject constructor(private val todoRepository: TodoReposi
         }
     }
 
+    private fun deleteTask() {
+        viewModelScope.launch(Dispatchers.IO) {
+            val todoTask =
+                ToDoTask(id = id.value, title = title.value, description = description.value, priority = priority.value)
+            todoRepository.deleteTask(todoTask)
+        }
+    }
+
     fun handleDatabaseActions(action: Action) {
         when (action) {
             Action.ADD -> {
@@ -111,6 +119,7 @@ class SharedViewmodel @Inject constructor(private val todoRepository: TodoReposi
             }
 
             Action.DELETE -> {
+                deleteTask()
             }
 
             Action.DELETE_ALL -> {
