@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import com.ourpath.learn.R
 import com.ourpath.learn.components.PriorityItem
 import com.ourpath.learn.data.model.Priority
+import com.ourpath.learn.navigation.Action
 import com.ourpath.learn.ui.theme.Typography
 import com.ourpath.learn.ui.viewmodels.SharedViewmodel
 import com.ourpath.learn.util.SearchAppbarState
@@ -56,7 +57,9 @@ fun ListAppBar(
     when (searchAppbarState) {
         SearchAppbarState.CLOSED -> {
             DefaultAppBar(onSearchClicked = { sharedViewmodel.searchAppbarState.value = SearchAppbarState.OPENED },
-                onSortClicked = {}, onDeleteClicked = {})
+                onSortClicked = {}, onDeleteClicked = {
+                    sharedViewmodel.action.value = Action.DELETE_ALL
+                })
         }
 
         else -> {
