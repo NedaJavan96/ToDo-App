@@ -24,22 +24,40 @@ import androidx.compose.ui.unit.dp
 import com.ourpath.learn.data.model.Priority
 import com.ourpath.learn.data.model.ToDoTask
 import com.ourpath.learn.util.RequestState
+import com.ourpath.learn.util.SearchAppbarState
 
 @Composable
 fun ListContent(
-    tasks: RequestState<List<ToDoTask>>,
+    allTasks: RequestState<List<ToDoTask>>,
+    searchTasks: RequestState<List<ToDoTask>>,
     navigateToTaskScreen: (taskId: Int) -> Unit,
+    searchAppbarState: SearchAppbarState,
     paddingValues: PaddingValues,
 ) {
-    if(tasks is RequestState.Success){
-        Surface(Modifier.padding(paddingValues)) {
-            if (tasks.data.isEmpty()) {
-                EmptyContent()
-            } else {
-                DisplayTasks(tasks.data, navigateToTaskScreen)
+    Surface(Modifier.padding(paddingValues)) {
+        if (searchAppbarState == SearchAppbarState.TRIGGERED) {
+            if (searchTasks is RequestState.Success) {
+                HandleListContent(searchTasks.data, navigateToTaskScreen)
+            }
+        } else {
+            if (allTasks is RequestState.Success) {
+                HandleListContent(allTasks.data, navigateToTaskScreen)
             }
         }
     }
+}
+
+@Composable
+fun HandleListContent(
+    tasks: List<ToDoTask>,
+    navigateToTaskScreen: (taskId: Int) -> Unit,
+) {
+    if (tasks.isEmpty()) {
+        EmptyContent()
+    } else {
+        DisplayTasks(tasks, navigateToTaskScreen)
+    }
+
 }
 
 @Composable

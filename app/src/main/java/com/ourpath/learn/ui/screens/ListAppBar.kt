@@ -63,7 +63,7 @@ fun ListAppBar(
             SearchAppBar(onClosedClicked = {
                 sharedViewmodel.searchAppbarState.value = SearchAppbarState.CLOSED
                 sharedViewmodel.searchTextState.value = ""
-            }, onSearchClicked = {}, text = searchTextState,
+            }, onSearchClicked = { sharedViewmodel.getSearchedTasks(it) }, text = searchTextState,
                 onTextChanged = { sharedViewmodel.searchTextState.value = it })
         }
     }

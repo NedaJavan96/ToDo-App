@@ -1,6 +1,8 @@
 package com.ourpath.learn.ui.viewmodels
 
-import android.util.Log.i
+import android.R.attr.description
+import android.R.attr.priority
+import android.util.Log.e
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -34,8 +36,25 @@ class SharedViewmodel @Inject constructor(private val todoRepository: TodoReposi
     val searchTextState: MutableState<String> = mutableStateOf("")
     private val _allTasks =
         MutableStateFlow<RequestState<List<ToDoTask>>>(RequestState.Idle)
-
     val allTasks: StateFlow<RequestState<List<ToDoTask>>> = _allTasks
+
+    private val _searchTasks =
+        MutableStateFlow<RequestState<List<ToDoTask>>>(RequestState.Idle)
+    val searchTasks: StateFlow<RequestState<List<ToDoTask>>> = _searchTasks
+
+    fun getSearchedTasks(searchQuery: String) {
+        _searchTasks.value = RequestState.Loading
+        try {
+            viewModelScope.launch {
+                todoRepository.search("%$searchQuery%").collect {
+                    _searchTasks.value = RequestState.Success(it)
+                }
+            }
+        } catch (e: Exception) {
+            _searchTasks.value = RequestState.Error(e)
+        }
+        searchAppbarState.value = SearchAppbarState.TRIGGERED
+    }
 
     fun getAllTasks() {
         _allTasks.value = RequestState.Loading
@@ -48,6 +67,7 @@ class SharedViewmodel @Inject constructor(private val todoRepository: TodoReposi
         } catch (e: Exception) {
             _allTasks.value = RequestState.Error(e)
         }
+        searchAppbarState.value = SearchAppbarState.CLOSED
     }
 
     private val _selectedTask: MutableStateFlow<ToDoTask?> = MutableStateFlow(null)

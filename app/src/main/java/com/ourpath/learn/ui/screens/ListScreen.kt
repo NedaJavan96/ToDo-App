@@ -33,8 +33,9 @@ fun ListScreen(
     }
 
     val allTasks by sharedViewmodel.allTasks.collectAsState()
+    val searchTasks by sharedViewmodel.searchTasks.collectAsState()
     val action by sharedViewmodel.action
-
+    val searchAppbarState by sharedViewmodel.searchAppbarState
     val snackBarHostState = remember { SnackbarHostState() }
 
     DispalySnackBar(snackBarHostState,
@@ -45,9 +46,11 @@ fun ListScreen(
     Scaffold(
         snackbarHost = { SnackbarHost(hostState = snackBarHostState) },
         topBar = {
-            ListAppBar(sharedViewmodel, sharedViewmodel.searchAppbarState.value, sharedViewmodel.searchTextState.value)
+            ListAppBar(sharedViewmodel, searchAppbarState, sharedViewmodel.searchTextState.value)
         },
-        content = { paddingValues -> ListContent(tasks = allTasks, navigateToTaskScreen, paddingValues) },
+        content = { paddingValues ->
+            ListContent(allTasks = allTasks, searchTasks, navigateToTaskScreen, searchAppbarState, paddingValues)
+        },
         floatingActionButton = {
             ListFab(navigateToTaskScreen)
         },
