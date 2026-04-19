@@ -13,9 +13,14 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarColors
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import com.ourpath.learn.components.DisplayAlertDialog
 import com.ourpath.learn.data.model.Priority
 import com.ourpath.learn.data.model.ToDoTask
 import com.ourpath.learn.navigation.Action
@@ -48,8 +53,7 @@ fun ExistingTaskbar(
             actionIconContentColor = Color.White,
         ),
         actions = {
-            DeleteAction(onDeleteClicked = navigateToListScreen)
-            UpdateAction(onUpdateClicked = navigateToListScreen)
+            ExistingTaskAppBarAction(selectedTask, navigateToListScreen)
         }
     )
 }
@@ -95,6 +99,25 @@ fun CloseAction(onCloseClicked: (Action) -> Unit) {
 }
 
 @Composable
+fun ExistingTaskAppBarAction(
+    selectedTask: ToDoTask,
+    navigateToListScreen: (Action) -> Unit,
+) {
+    var openDialog by remember { mutableStateOf(false) }
+
+    DisplayAlertDialog(
+        title = "Remove ${selectedTask.title}?",
+        message = "Are you sure you want to remove ${selectedTask.title}",
+        openDialog = openDialog,
+        closeDialog = { openDialog = false },
+        onYesClicked = { navigateToListScreen(Action.DELETE) }
+    )
+
+    DeleteSingleAction(onDeleteClicked = { openDialog = true })
+    UpdateAction(onUpdateClicked = navigateToListScreen)
+}
+
+@Composable
 fun UpdateAction(onUpdateClicked: (Action) -> Unit) {
     IconButton(onClick = { onUpdateClicked(Action.UPDATE) }) {
         Icon(imageVector = Icons.Filled.Check,
@@ -104,8 +127,8 @@ fun UpdateAction(onUpdateClicked: (Action) -> Unit) {
 }
 
 @Composable
-fun DeleteAction(onDeleteClicked: (Action) -> Unit) {
-    IconButton(onClick = { onDeleteClicked(Action.DELETE) }) {
+fun DeleteSingleAction(onDeleteClicked: () -> Unit) {
+    IconButton(onClick = { onDeleteClicked() }) {
         Icon(imageVector = Icons.Filled.Delete,
             contentDescription = "delete",
             tint = Color.White)
