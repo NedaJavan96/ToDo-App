@@ -37,8 +37,10 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ourpath.learn.R
+import com.ourpath.learn.components.DisplayAlertDialog
 import com.ourpath.learn.components.PriorityItem
 import com.ourpath.learn.data.model.Priority
+import com.ourpath.learn.data.model.ToDoTask
 import com.ourpath.learn.navigation.Action
 import com.ourpath.learn.ui.theme.Typography
 import com.ourpath.learn.ui.viewmodels.SharedViewmodel
@@ -102,9 +104,20 @@ fun ListAppBarActions(
     onSortClicked: (Priority) -> Unit,
     onDeleteClicked: () -> Unit,
 ) {
+
+    var openDialog by remember { mutableStateOf(false) }
+
+    DisplayAlertDialog(
+        title = "Remove all tasks",
+        message = "Are you sure you want to remove all tasks?",
+        openDialog = openDialog,
+        closeDialog = { openDialog = false },
+        onYesClicked = { onDeleteClicked() }
+    )
+
     SearchAction(onSearchClicked)
     SortAction(onSortClicked)
-    DeleteAction(onDeleteClicked)
+    DeleteAction({ openDialog = true })
 }
 
 @Composable
