@@ -10,6 +10,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ourpath.learn.data.model.Priority
 import com.ourpath.learn.data.model.ToDoTask
+import com.ourpath.learn.data.repository.DataStoreRepository
 import com.ourpath.learn.data.repository.TodoRepository
 import com.ourpath.learn.navigation.Action
 import com.ourpath.learn.util.RequestState
@@ -22,7 +23,10 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class SharedViewmodel @Inject constructor(private val todoRepository: TodoRepository) : ViewModel() {
+class SharedViewmodel @Inject constructor(
+    private val todoRepository: TodoRepository,
+    private val dataStoreRepository: DataStoreRepository,
+) : ViewModel() {
 
     val id: MutableState<Int> = mutableIntStateOf(0)
     val title: MutableState<String> = mutableStateOf("")
