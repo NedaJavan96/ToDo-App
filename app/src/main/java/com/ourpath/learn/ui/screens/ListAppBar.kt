@@ -56,7 +56,7 @@ fun ListAppBar(
     when (searchAppbarState) {
         SearchAppbarState.CLOSED -> {
             DefaultAppBar(onSearchClicked = { sharedViewmodel.searchAppbarState.value = SearchAppbarState.OPENED },
-                onSortClicked = {}, onDeleteClicked = {
+                onSortClicked = { sharedViewmodel.persistSortingState(it) }, onDeleteClicked = {
                     sharedViewmodel.action.value = Action.DELETE_ALL
                 })
         }

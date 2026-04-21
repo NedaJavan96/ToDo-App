@@ -30,10 +30,16 @@ fun ListScreen(
 ) {
     LaunchedEffect(key1 = true) {
         sharedViewmodel.getAllTasks()
+        sharedViewmodel.getSortState()
     }
 
     val allTasks by sharedViewmodel.allTasks.collectAsState()
     val searchTasks by sharedViewmodel.searchTasks.collectAsState()
+    val sortState by sharedViewmodel.sortState.collectAsState()
+    val lowPriorityTasks by sharedViewmodel.lowPriorityTasks.collectAsState()
+    val highPriorityTasks by sharedViewmodel.highPriorityTasks.collectAsState()
+
+
     val action by sharedViewmodel.action
     val searchAppbarState by sharedViewmodel.searchAppbarState
     val snackBarHostState = remember { SnackbarHostState() }
@@ -49,7 +55,7 @@ fun ListScreen(
             ListAppBar(sharedViewmodel, searchAppbarState, sharedViewmodel.searchTextState.value)
         },
         content = { paddingValues ->
-            ListContent(allTasks = allTasks, searchTasks, navigateToTaskScreen, searchAppbarState, paddingValues)
+            ListContent(allTasks = allTasks, searchTasks, sortState,lowPriorityTasks,highPriorityTasks,navigateToTaskScreen, searchAppbarState, paddingValues)
         },
         floatingActionButton = {
             ListFab(navigateToTaskScreen)

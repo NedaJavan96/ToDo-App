@@ -30,18 +30,39 @@ import com.ourpath.learn.util.SearchAppbarState
 fun ListContent(
     allTasks: RequestState<List<ToDoTask>>,
     searchTasks: RequestState<List<ToDoTask>>,
+    sortState: RequestState<Priority>,
+    lowPriorityTasks: List<ToDoTask>,
+    highPriorityTasks: List<ToDoTask>,
     navigateToTaskScreen: (taskId: Int) -> Unit,
     searchAppbarState: SearchAppbarState,
     paddingValues: PaddingValues,
 ) {
     Surface(Modifier.padding(paddingValues)) {
-        if (searchAppbarState == SearchAppbarState.TRIGGERED) {
-            if (searchTasks is RequestState.Success) {
-                HandleListContent(searchTasks.data, navigateToTaskScreen)
-            }
-        } else {
-            if (allTasks is RequestState.Success) {
-                HandleListContent(allTasks.data, navigateToTaskScreen)
+        if (sortState is RequestState.Success) {
+            when {
+                searchAppbarState == SearchAppbarState.TRIGGERED -> {
+                    if (searchTasks is RequestState.Success) {
+                        HandleListContent(searchTasks.data, navigateToTaskScreen)
+                    }
+                }
+
+                sortState.data == Priority.NONE -> {
+                    if (allTasks is RequestState.Success) {
+                        HandleListContent(allTasks.data, navigateToTaskScreen)
+                    }
+                }
+
+                sortState.data == Priority.LOW -> {
+                    if (allTasks is RequestState.Success) {
+                        HandleListContent(lowPriorityTasks, navigateToTaskScreen)
+                    }
+                }
+
+                sortState.data == Priority.HIGH -> {
+                    if (allTasks is RequestState.Success) {
+                        HandleListContent(highPriorityTasks, navigateToTaskScreen)
+                    }
+                }
             }
         }
     }
