@@ -23,7 +23,9 @@ fun NavGraphBuilder.taskComposable(
         }),
         content = { backStackEntry ->
             val taskId = backStackEntry.arguments!!.getInt(Constants.TASK_ARGUMENT_KEY)
-            sharedViewmodel.getSelectedTask(taskId)
+            LaunchedEffect(taskId) {
+                sharedViewmodel.getSelectedTask(taskId)
+            }
             val selectedTask by sharedViewmodel.selectedTask.collectAsState()
             LaunchedEffect(key1 = selectedTask) {
                 if (selectedTask != null || taskId == -1) {
