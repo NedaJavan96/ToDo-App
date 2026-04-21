@@ -55,7 +55,11 @@ fun ListScreen(
             ListAppBar(sharedViewmodel, searchAppbarState, sharedViewmodel.searchTextState.value)
         },
         content = { paddingValues ->
-            ListContent(allTasks = allTasks, searchTasks, sortState,lowPriorityTasks,highPriorityTasks,navigateToTaskScreen, searchAppbarState, paddingValues)
+            ListContent(allTasks = allTasks, searchTasks, sortState, lowPriorityTasks, highPriorityTasks,
+                navigateToTaskScreen, searchAppbarState, paddingValues, { action, task ->
+                    sharedViewmodel.action.value = action
+                    sharedViewmodel.updateTaskFields(task)
+                })
         },
         floatingActionButton = {
             ListFab(navigateToTaskScreen)
