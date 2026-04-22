@@ -9,13 +9,21 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 
 @Composable
-fun SplashScreen() {
+fun SplashScreen(
+    navigateToListScreen:()-> Unit
+) {
+    LaunchedEffect(true) {
+        delay(3000)
+        navigateToListScreen()
+    }
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -31,5 +39,5 @@ fun SplashScreen() {
 @Composable
 @Preview
 private fun SplashScreenPreview(){
-    SplashScreen()
+    SplashScreen({})
 }

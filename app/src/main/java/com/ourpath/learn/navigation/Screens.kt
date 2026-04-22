@@ -14,4 +14,10 @@ class Screens(navController: NavHostController) {
     val task: (Int) -> Unit = { taskId ->
         navController.navigate("task/$taskId")
     }
+
+    val splash: () -> Unit = {
+        navController.navigate("list/${Action.NO_ACTION}") {
+            popUpTo(Constants.SPLASH_SCREEN)
+        }
+    }
 }

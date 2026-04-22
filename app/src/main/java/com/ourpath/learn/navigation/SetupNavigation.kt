@@ -16,8 +16,9 @@ fun SetupNavigation(navHostController: NavHostController, sharedViewmodel: Share
 
     NavHost(
         navHostController,
-        Constants.LIST_SCREEN
+        Constants.SPLASH_SCREEN
     ) {
+        splashComposable (navigateToListScreen = screens.splash)
         listComposable(navigateToTaskScreen = screens.task, sharedViewmodel)
         taskComposable(navigateToListScreen = screens.list, sharedViewmodel = sharedViewmodel)
 

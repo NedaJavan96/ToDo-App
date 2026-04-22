@@ -12,4 +12,5 @@ object Constants {
     const val TASK_ARGUMENT_KEY= "taskId"
     const val PREFERENCES_NAME= "todo_preferences"
     const val PREFERENCES_KEY= "sort_state"
+    const val SPLASH_SCREEN= "splash"
 }
