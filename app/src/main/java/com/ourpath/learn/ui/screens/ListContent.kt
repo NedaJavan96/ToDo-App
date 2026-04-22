@@ -1,6 +1,10 @@
 package com.ourpath.learn.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -24,7 +28,12 @@ import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
@@ -39,6 +48,8 @@ import com.ourpath.learn.navigation.Action
 import com.ourpath.learn.ui.theme.HighPriority
 import com.ourpath.learn.util.RequestState
 import com.ourpath.learn.util.SearchAppbarState
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 @Composable
 fun ListContent(
@@ -112,13 +123,28 @@ fun DisplayTasks(
             val dismissDirection = dismissBoxState.dismissDirection
             val isDismissed = dismissBoxState.targetValue == SwipeToDismissBoxValue.Settled
             if (!isDismissed && dismissDirection == SwipeToDismissBoxValue.EndToStart) {
-                onSwipToDelete(Action.DELETE, task)
+                val scop = rememberCoroutineScope()
+                scop.launch {
+                    delay(300)
+                    onSwipToDelete(Action.DELETE, task)
+                }
             }
-            SwipeToDismissBox(dismissBoxState, enableDismissFromEndToStart = true,
-                content = {
-                    TaskItem(todoTask = task, navigateToTaskScreen)
-                },
-                backgroundContent = { RedBackground(degrees) })
+
+            var itemAppeared by remember { mutableStateOf(false) }
+            LaunchedEffect(true) {
+                itemAppeared = true
+            }
+            AnimatedVisibility(
+                visible = itemAppeared && isDismissed,
+                enter = expandVertically(animationSpec = tween(durationMillis = 300)),
+                exit = shrinkVertically(animationSpec = tween(durationMillis = 300))
+            ) {
+                SwipeToDismissBox(dismissBoxState, enableDismissFromEndToStart = true,
+                    content = {
+                        TaskItem(todoTask = task, navigateToTaskScreen)
+                    },
+                    backgroundContent = { RedBackground(degrees) })
+            }
         }
     }
 }
@@ -187,6 +213,14 @@ fun TaskItem(
 fun TaskItemPreview() {
     TaskItem(
         todoTask = ToDoTask(id = 0, title = "Title", description = "some random text", priority = Priority.HIGH)) { }
+}
+
+@Composable
+@Preview
+private fun RedBackgroundPreview() {
+    Column(modifier = Modifier.height(100.dp)) {
+        RedBackground(0f)
+    }
 }
 
 
